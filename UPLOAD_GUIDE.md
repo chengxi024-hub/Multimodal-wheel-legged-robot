@@ -52,6 +52,39 @@ GitHub **网页拖拽上传**的单文件上限是 100 MB。以下 5 个文件�
 
 > 直接下载仓库 ZIP 不会包含 LFS 大文件的真实内容，只会得到指针文件。请始终用 `git clone` 或 Git LFS 获取完整资料。
 
+## 常见报错
+
+### 1. `Remote "origin" does not support the Git LFS locking API`
+
+只是警告，不阻止推送。可在仓库目录执行一次来关闭：
+
+```bash
+git config lfs.https://github.com/chengxi024-hub/multimodal-wheel-legged-robot.git/info/lfs.locksverify false
+```
+
+（本仓库已配置好，无需重复执行。）
+
+### 2. `dial tcp ... connectex: 连接超时`
+
+这是网络到 GitHub LFS 服务超时，通常是临时波动或代理问题。先重试：
+
+```bash
+git push -u origin main
+```
+
+若反复失败，确认本机代理软件正在运行，并让 Git 显式使用代理：
+
+```bash
+git config http.proxy http://127.0.0.1:61733
+git config https.proxy http://127.0.0.1:61733
+```
+
+端口 `61733` 以你本机实际代理端口为准。
+
+### 3. 推送过程中断
+
+重新执行同一条 `git push -u origin main` 即可，Git LFS 会续传已上传的对象，不会全部重来。
+
 ## 推送后校验
 
 ```bash

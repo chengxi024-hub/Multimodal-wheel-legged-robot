@@ -10,13 +10,13 @@
 
 GitHub **网页拖拽上传**的单文件上限是 100 MB。以下 5 个文件超过 100 MB，网页上传会被拒绝，必须通过 Git LFS 推送：
 
-| 大小 | 文件 |
-| --- | --- |
-| 543.0 MB | `media/01_答辩视频/省赛_舒行智械_第一版.mp4` |
-| 152.1 MB | `media/01_答辩视频/省赛_舒行智械.mp4` |
-| 133.6 MB | `cad/01_整机与装配/step/000_整机.STEP` |
+| 大小       | 文件                                |
+| -------- | --------------------------------- |
+| 543.0 MB | `media/01_答辩视频/省赛_舒行智械_第一版.mp4`   |
+| 152.1 MB | `media/01_答辩视频/省赛_舒行智械.mp4`       |
+| 133.6 MB | `cad/01_整机与装配/step/000_整机.STEP`   |
 | 127.7 MB | `presentations/01_省赛答辩_舒行智械.pptx` |
-| 114.4 MB | `media/01_答辩视频/国赛现场_8月14日.mp4` |
+| 114.4 MB | `media/01_答辩视频/国赛现场_8月14日.mp4`    |
 
 另外有 4 个文件在 50–100 MB 之间（国赛 PPT 两个版本、X_T 模型、压缩版视频），网页可以上传但会触发大文件警告。
 
@@ -24,19 +24,17 @@ GitHub **网页拖拽上传**的单文件上限是 100 MB。以下 5 个文件�
 
 1. 在 GitHub 网页新建一个**空仓库**，名称建议 `multimodal-wheel-legged-robot`，**不要**勾选 README、.gitignore、License。
 2. 确认本机已安装 Git LFS（未安装才执行）：
+
+
    ```bash
    git lfs install
    ```
-3. 在本目录执行：
+3. 本仓库已预先配置好 `origin` 远程地址，在本目录执行：
    ```bash
    cd "C:/Users/29791/WorkBuddy/2026-12-01-17-02-06/multimodal-wheel-legged-robot"
-   git remote add origin https://github.com/<你的用户名>/multimodal-wheel-legged-robot.git
    git push -u origin main
    ```
-   如果之前添加过 remote，改用：
-   ```bash
-   git remote set-url origin https://github.com/<你的用户名>/multimodal-wheel-legged-robot.git
-   ```
+   如需确认远程地址：`git remote -v`，应指向 `https://github.com/chengxi024-hub/multimodal-wheel-legged-robot.git`。
 4. 推送完成后刷新 GitHub 仓库页面，检查 `README.md` 是否正常显示。
 
 ## 方式二：GitHub Desktop

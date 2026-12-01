@@ -61,7 +61,7 @@
 
 ```bash
 git lfs install
-git clone <仓库地址>
+git clone https://github.com/chengxi024-hub/multimodal-wheel-legged-robot.git
 cd multimodal-wheel-legged-robot
 git lfs pull
 ```
